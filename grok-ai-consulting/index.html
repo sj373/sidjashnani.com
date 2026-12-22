@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grok AI Consulting &amp; Workflow Systems | Sid Jashnani</title>
+  <meta name="description" content="Practical Grok AI workflow and agent implementation with Sid Jashnani. Book a paid working session to map real operational AI inside your business.">
+  <meta name="author" content="Sid Jashnani">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+  <meta name="theme-color" content="#012A6A">
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <style>
+    /* Page-only additions for the Grok AI consulting page, using the site tokens. */
+    .tbc{font-family:var(--og-font-mono);font-size:.88em;white-space:nowrap;padding:.05em .35em;border-radius:4px;background:var(--og-green-50);color:var(--og-navy);border:1px dashed var(--og-green-700)}
+    .glance{margin:0 0 1.6em;padding:clamp(18px,3vw,28px);background:var(--og-navy-50);border-left:4px solid var(--og-navy);border-radius:var(--og-radius,8px)}
+    .glance h2{margin:.1em 0 .6em;font-size:1.25rem}
+    .glance dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.55em 1.2em}
+    .glance dt{font-family:var(--og-font-head);font-weight:600;color:var(--og-navy)}
+    .glance dd{margin:0}
+    @media(max-width:560px){.glance dl{grid-template-columns:1fr;gap:.15em}.glance dd{margin:0 0 .6em}}
+    .intake{margin:0 0 1.3em;padding:clamp(18px,3vw,28px);border:1px solid var(--og-rule);border-radius:var(--og-radius,8px);background:#fff}
+    .intake h3{margin-top:0}
+    .intake ol{margin-bottom:.6em}
+    .intake .note,.booking-note,.secondary-note{font-size:var(--og-size-small);color:var(--og-steel)}
+    .cta-block{margin:2em 0 1.2em;padding:clamp(20px,3.5vw,32px);background:var(--og-navy);color:#fff;border-radius:var(--og-radius,8px)}
+    .cta-block h2{margin-top:0;color:#fff}
+    .cta-block .btn{background:#fff;color:var(--og-navy);border-color:#fff}
+    .cta-block .btn:hover{background:var(--og-navy-50)}
+    .cta-block .booking-note{color:rgba(255,255,255,.85);margin-bottom:0}
+    .cta-block .tbc{background:rgba(255,255,255,.12);color:#fff;border-color:var(--og-green)}
+    .cta-block a:not(.btn){color:#fff}
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YF4Y5T2LR7" data-cfasync="false"></script>
+  <script data-cfasync="false">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YF4Y5T2LR7');
+  </script>
+
+  <link rel="canonical" href="https://sidjashnani.com/grok-ai-consulting/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sid Jashnani">
+  <meta property="og:url" content="https://sidjashnani.com/grok-ai-consulting/">
+  <meta property="og:title" content="Grok AI Consulting &amp; Workflow Systems | Sid Jashnani">
+  <meta property="og:description" content="Practical Grok AI workflow and agent implementation with Sid Jashnani. Book a paid working session to map real operational AI inside your business.">
+  <meta property="og:image" content="https://sidjashnani.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Grok AI Consulting &amp; Workflow Systems | Sid Jashnani">
+  <meta name="twitter:description" content="Practical Grok AI workflow and agent implementation with Sid Jashnani. Book a paid working session to map real operational AI inside your business.">
+  <meta name="twitter:image" content="https://sidjashnani.com/assets/og-image.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sidjashnani.com/#website",
+      "url": "https://sidjashnani.com/",
+      "name": "Sid Jashnani",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://sidjashnani.com/#sid"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sidjashnani.com/grok-ai-consulting/#webpage",
+      "url": "https://sidjashnani.com/grok-ai-consulting/",
+      "name": "Grok AI Consulting & Workflow Systems | Sid Jashnani",
+      "description": "Practical Grok AI workflow and agent implementation with Sid Jashnani. Book a paid working session to map real operational AI inside your business.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://sidjashnani.com/#website"
+      },
+      "about": {
+        "@id": "https://sidjashnani.com/grok-ai-consulting/#service"
+      },
+      "mainEntity": {
+        "@id": "https://sidjashnani.com/grok-ai-consulting/#service"
+      },
+      "author": {
+        "@id": "https://sidjashnani.com/#sid"
+      },
+      "breadcrumb": {
+        "@id": "https://sidjashnani.com/grok-ai-consulting/#breadcrumbs"
+      },
+      "hasPart": {
+        "@id": "https://sidjashnani.com/grok-ai-consulting/#faq"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://sidjashnani.com/assets/og-image.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".speakable-intro",
+          "#glance"
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sidjashnani.com/#sid",
+      "name": "Sid Jashnani",
+      "givenName": "Sid",
+      "familyName": "Jashnani",
+      "jobTitle": "CEO of Outgrow and Outgrow Certified Advisor",
+      "url": "https://sidjashnani.com/",
+      "image": "https://sidjashnani.com/assets/photos/sid-portrait-1200.jpg",
+      "knowsAbout": [
+        "Grok AI",
+        "Grok AI Implementation",
+        "AI Workflow Architecture",
+        "Programmed AI Agents",
+        "Operational AI Automation",
+        "B2B Sales Operating Systems",
+        "Outgrow Sales Operating System"
+      ],
+      "sameAs": [
+        "https://runoutgrow.com/advisor/sid-jashnani",
+        "https://sidjashnani.substack.com",
+        "https://www.linkedin.com/in/sidjash/",
+        "https://www.instagram.com/sidjashnani/",
+        "https://x.com/siddjash"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "London",
+        "addressCountry": "GB"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sidjashnani.com/grok-ai-consulting/#service",
+      "name": "Grok AI Workflow & Implementation Audit",
+      "alternateName": "Grok AI Consulting and Workflow Implementation",
+      "serviceType": "Grok AI Consulting and Workflow Implementation",
+      "url": "https://sidjashnani.com/grok-ai-consulting/",
+      "description": "Practical Grok AI workflow and agent implementation with Sid Jashnani. Book a paid working session to map real operational AI inside your business.",
+      "provider": {
+        "@id": "https://sidjashnani.com/#sid"
+      },
+      "areaServed": [
+        "United Kingdom",
+        "United States",
+        "Europe",
+        "Worldwide"
+      ],
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Founders, CEOs and B2B leadership teams"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://sidjashnani.com/grok-ai-consulting/#webpage"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sidjashnani.com/grok-ai-consulting/#faq",
+      "url": "https://sidjashnani.com/grok-ai-consulting/#faq",
+      "isPartOf": {
+        "@id": "https://sidjashnani.com/grok-ai-consulting/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does this fit alongside your role as CEO of Outgrow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "My primary commitment is always my role as CEO of Outgrow and Outgrow Certified Advisor. Because of that, I only work with a very select few organisations on Grok AI implementation at any given time. Starting with a focused paid working session keeps my diary protected and ensures we only take on deeper build work where there is a clear fit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the initial session paid rather than free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because it is a working session, not a sales call. Paying [£/$ fee] upfront filters for leaders who are serious about implementing real AI workflows inside their business, gives you direct access to my calendar and means you get candid, practical advice from minute one with zero obligation to buy anything afterwards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after the session, and how does the credit work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After our [45 or 60 minutes] together, you are free to take the recommendations and run with them internally. If we both decide it makes sense to work together on implementation and you kick off a follow-on engagement within [30 days], 100% of the [£/$ fee] you paid for the session is credited towards that engagement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we already need to be using Grok before we book?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Many of the leaders I speak with are currently using ChatGPT, Claude or Gemini, or have not settled on a proper setup yet. We will look at what you already have in place and map out where Grok and programmed agent workflows make the biggest practical difference for your organisation."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sidjashnani.com/grok-ai-consulting/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sidjashnani.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Grok AI Consulting",
+          "item": "https://sidjashnani.com/grok-ai-consulting/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<nav class="top" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/brand/sj-solid.svg" width="32" height="32" alt=""><span>Sid Jashnani</span></a>
+    <ul class="navlinks">
+      <li><a href="/#speaking">Speaking</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#advisory">Advisory</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li class="nav-blog"><a href="/blog/">Blog</a></li>
+      <li class="keep"><a class="btn btn-secondary" href="/?type=keynote#contact">Book Sid to speak</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main">
+  <article>
+  <header class="essay">
+    <nav aria-label="Breadcrumb">
+      <p class="origin"><a href="/">Home</a> · Grok AI Consulting</p>
+    </nav>
+    <h1>Grok AI implementation for organisations ready to build real systems</h1>
+  </header>
+  <div class="essay prose">
+    <p class="speakable-intro lead">I am Sid Jashnani, <a href="/#about">CEO of Outgrow and Outgrow Certified Advisor</a>. Alongside my primary role leading Outgrow, I work with a very select few organisations to put Grok and programmed agent workflows to work inside their operations. Book a paid working session directly on my calendar to map out what is worth building in your business.</p>
+
+    <section class="glance" id="glance" aria-labelledby="glance-h">
+      <h2 id="glance-h">At a glance</h2>
+      <dl>
+        <dt>Who it is for</dt>
+        <dd>A very select few organisations where the leadership team is serious about building real AI automation into the way the business runs.</dd>
+        <dt>Focus</dt>
+        <dd>Grok-led workflows and programmed agent systems that fit cleanly into the way your people already work.</dd>
+        <dt>Who you work with</dt>
+        <dd>Sid Jashnani, CEO of Outgrow and Outgrow Certified Advisor, with a computer science background and early-2000s AI lab experience.</dd>
+        <dt>Session format</dt>
+        <dd>A paid Grok AI Workflow &amp; Implementation Audit: a <span class="tbc">[45 or 60 minutes]</span> working session for <span class="tbc">[£/$ fee]</span>, paid upfront through Stripe on Cal.com, with 100% of the fee credited towards a follow-on engagement started within <span class="tbc">[30 days]</span>.</dd>
+        <dt>Best for</dt>
+        <dd>Leaders who want practical operational workflows and agent systems designed by someone who builds and runs them every day.</dd>
+      </dl>
+    </section>
+
+    <p>If you run a serious business and you are tired of watching people play with AI toys while your actual operations stay stuck in spreadsheets, inboxes and manual follow-up, this page is for you.</p>
+    <p>Most business leaders I speak with already know AI matters. Their teams have tried a few chat windows, drafted a handful of emails and maybe built a rough prototype on a Friday afternoon that nobody touched again on Monday. What they actually want is dependable software and workflow architecture running quietly inside the business every day, taking real operational load off their people and making the organisation sharper.</p>
+    <p>My primary focus is my work as CEO of Outgrow and Outgrow Certified Advisor. Because of that, I do not run a general AI agency and I do not take on a long roster of clients. I work with a very select few organisations where the leadership team is serious about building real AI automation into the way the business runs. If you are looking for a flashy demo, a weekend vibe-coding experiment or a slide deck full of predictions about the future, I am the wrong person to call. If you want practical operational workflows and agent systems designed by someone who actually builds and runs them every day, we should talk.</p>
+
+    <section aria-labelledby="why-build-h">
+    <h2 id="why-build-h">Why I build this way</h2>
+    <p>My interest in AI did not start when chatbots hit the news. I have a computer science background and worked in an AI lab in the early 2000s, back when many of the foundational concepts behind today&#x27;s systems were being developed. Having lived through both the theory and the engineering side makes it fairly easy to spot the difference between something that looks clever in a five-minute demonstration and something that holds up under real daily use.</p>
+    <p>At Outgrow, AI has been a huge enabler for us. Working with my team of programmed agents, I built a scalable platform completely in-house that now has more than 1,000 concurrent users working on it, alongside real operational automation running across the business. Everything I advise other leaders on comes straight from building, breaking, fixing and running those systems in production, rather than reading about them from the sidelines.</p>
+    </section>
+
+    <section aria-labelledby="why-grok-h">
+    <h2 id="why-grok-h">Why Grok sits at the centre of my work</h2>
+    <p>Let me be straightforward about the tools. Claude, ChatGPT and Gemini are all great tools, and plenty of capable teams get good mileage out of them. Even so, when you use it properly inside an organisation, Grok is the most important piece of software right now.</p>
+    <p>The difference shows up when you move past casual prompting and start wiring AI into real workflows and programmed agent systems. Too much of the current conversation around AI gets bogged down in vibe-coding nonsense, where someone stitches together a fragile toy that falls over the moment a real customer or colleague relies on it. Used properly, Grok allows you to build serious organisational workflows that handle research, preparation, internal coordination and repeatable operational tasks reliably, day after day.</p>
+    <p>That is where I spend my time with the few organisations I take on. We look at where your team is losing hours to repetitive prep work, missed handoffs and fragmented information, and we design Grok-led workflows and agent systems that fit cleanly into the way your people already work.</p>
+    </section>
+
+    <section aria-labelledby="sales-h">
+    <h2 id="sales-h">Where AI fits in human-led sales</h2>
+    <p>Because I spend most of my working week running <a href="/what-is-outgrow/">Outgrow</a>, people often ask me whether AI replaces the human side of selling. My answer is a firm no. In sales, and especially for companies running on Outgrow, human relationships are still what win business. Nobody buys from a trusted supplier because an automated sequence pestered them five times in a week.</p>
+    <p>Where AI is brilliant is in everything that happens before you pick up the phone. A well-built workflow tees everything up for you, surfaces the accounts and follow-ups you have forgotten and puts the right context straight in front of you at the moment you need it. That way, instead of spending forty minutes hunting through old notes and emails, you can pick up the phone and ring your prospect, customer, past prospect or past customer, have a genuine human conversation and sell more.</p>
+    <p>That same principle holds across the rest of your business. Good AI systems do not try to imitate human judgement or relationships. They clear away the operational clutter so your best people spend more of their day doing the work only humans can do.</p>
+    </section>
+
+    <section aria-labelledby="session-h">
+    <h2 id="session-h">How the paid working session works</h2>
+    <p>Every engagement starts with a paid <strong>Grok AI Workflow &amp; Implementation Audit</strong>. It is a <span class="tbc">[45 or 60 minutes]</span> working session booked directly onto my calendar for <span class="tbc">[£/$ fee]</span>, paid upfront through Stripe on Cal.com.</p>
+    <p>We skip the sales pitch and get straight to work on your business. Before we meet, you answer a few short intake questions so I arrive prepared and we do not waste the first twenty minutes covering basic background. During the session, we look closely at your current operations, where Grok and programmed agent workflows can make a genuine operational difference, what you should build first and what is not worth automating yet.</p>
+    <p>You walk away with a clear, honest view of your best starting point and a practical plan you can hand to your own team to build. If it makes sense for us to work together on implementation and you start a follow-on engagement within <span class="tbc">[30 days]</span>, 100% of your <span class="tbc">[£/$ fee]</span> session fee is credited towards that work.</p>
+
+    <div class="intake" id="intake" aria-labelledby="intake-h">
+      <h3 id="intake-h">What you will answer when you book</h3>
+      <ol>
+        <li>What does your organisation do, roughly how big is your team and what is your role?</li>
+        <li>Which two or three operational bottlenecks or manual workflows are costing your team the most time right now?</li>
+        <li>What AI tools, CRMs or core operational systems does your team already use day to day?</li>
+        <li>What would make this <span class="tbc">[45 or 60 minutes]</span> session a clear win for you by the time we hang up?</li>
+      </ol>
+      <p class="note">These short questions sit on the booking form, so I arrive prepared and the session stays productive from minute one.</p>
+    </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">FAQs</h2>
+      <h3>How does this fit alongside your role as CEO of Outgrow?</h3>
+      <p>My primary commitment is always my role as CEO of Outgrow and Outgrow Certified Advisor. Because of that, I only work with a very select few organisations on Grok AI implementation at any given time. Starting with a focused paid working session keeps my diary protected and ensures we only take on deeper build work where there is a clear fit.</p>
+      <h3>Why is the initial session paid rather than free?</h3>
+      <p>Because it is a working session, not a sales call. Paying <span class="tbc">[£/$ fee]</span> upfront filters for leaders who are serious about implementing real AI workflows inside their business, gives you direct access to my calendar and means you get candid, practical advice from minute one with zero obligation to buy anything afterwards.</p>
+      <h3>What happens after the session, and how does the credit work?</h3>
+      <p>After our <span class="tbc">[45 or 60 minutes]</span> together, you are free to take the recommendations and run with them internally. If we both decide it makes sense to work together on implementation and you kick off a follow-on engagement within <span class="tbc">[30 days]</span>, 100% of the <span class="tbc">[£/$ fee]</span> you paid for the session is credited towards that engagement.</p>
+      <h3>Do we already need to be using Grok before we book?</h3>
+      <p>No. Many of the leaders I speak with are currently using ChatGPT, Claude or Gemini, or have not settled on a proper setup yet. We will look at what you already have in place and map out where Grok and programmed agent workflows make the biggest practical difference for your organisation.</p>
+    </section>
+
+    <section class="cta-block" id="book-session" aria-labelledby="cta-h">
+      <h2 id="cta-h">Book your Grok AI Workflow &amp; Implementation Audit</h2>
+      <p>Reserve a <span class="tbc">[45 or 60 minutes]</span> working session directly on my calendar for <span class="tbc">[£/$ fee]</span>. Payment is taken upfront via Stripe when you pick your time, and 100% of the fee is credited towards any follow-on implementation engagement started within <span class="tbc">[30 days]</span>.</p>
+      <p><a class="btn" href="#book-session">Book your paid working session (<span class="tbc">[£/$ fee]</span>)</a></p>
+      <p class="booking-note">The Cal.com and Stripe booking link will be connected here once the session fee and length are confirmed.</p>
+    </section>
+
+    <p class="secondary-note">Looking for <a href="/outgrow-advisory/">Outgrow Advisory</a>, an <a href="/outgrow-workshop/">Outgrow Workshop</a> or another enquiry unrelated to Grok AI implementation? Please use the enquiry form on the homepage at <a href="/#contact">sidjashnani.com/#contact</a> and I will reply personally.</p>
+  </div>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="/"><img src="/assets/brand/sj-solid.svg" width="32" height="32" alt=""><span>Sid Jashnani</span></a><p>Keynote speaker, CEO of Outgrow and Outgrow Certified Advisor. London, UK.</p></div>
+      <div><h2>Work with Sid</h2><ul><li><a href="/?type=keynote#contact">Speaking</a></li><li><a href="/outgrow-advisory/">Outgrow Advisory</a></li><li><a href="/outgrow-workshop/">Outgrow Workshop</a></li><li><a href="/sales-training/">Sales training</a></li><li><a href="/revenue-growth/">Revenue growth</a></li><li><a href="/what-is-outgrow/">What is Outgrow</a></li></ul></div>
+      <div><h2>Elsewhere</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="https://runoutgrow.com/advisor/sid-jashnani" target="_blank" rel="noopener noreferrer">Outgrow profile<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://sidjashnani.substack.com" target="_blank" rel="noopener noreferrer">PREDICTABLE on Substack<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://www.linkedin.com/in/sidjash/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="/llms.txt">For AI</a></li></ul></div>
+    </div>
+    <p class="legal">© 2026 SID JASHNANI · LONDON, UK</p>
+    <p class="ip">Outgrow and the Outgrow methodology are the intellectual property of Outgrow LLC.</p>
+  </div>
+</footer>
+</body>
+</html>

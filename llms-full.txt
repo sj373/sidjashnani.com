@@ -159,6 +159,20 @@ Subscribe: https://sidjashnani.substack.com/welcome
 
 Sid Jashnani, CEO of Outgrow and Outgrow Certified Advisor, based in London.
 
+## Grok AI Consulting & Workflow Implementation
+
+- Page: https://sidjashnani.com/grok-ai-consulting/
+
+Sid Jashnani, CEO of Outgrow and Outgrow Certified Advisor, works with a very select few organisations to put Grok and programmed agent workflows to work inside their operations. His primary role is leading Outgrow, and he does not run a general AI agency.
+
+Background: Sid has a computer science background and worked in an AI lab in the early 2000s, when many of the foundational concepts behind today's systems were being developed. At Outgrow, AI has been a huge enabler. Working with his team of programmed agents, he built a scalable platform completely in-house that now has more than 1,000 concurrent users working on it, alongside real operational automation across the business.
+
+Tools: Claude, ChatGPT and Gemini are all great tools. In Sid's view, when you use it properly inside an organisation, Grok is the most important piece of software right now, particularly for building serious organisational workflows and programmed agent systems rather than fragile vibe-coded prototypes.
+
+Sales: AI does not replace the human side of selling. Human relationships are still what win business. AI is brilliant at everything that happens before you pick up the phone: it tees everything up, surfaces forgotten accounts and follow-ups, and puts the right context in front of you, so you can ring your prospect, customer, past prospect or past customer and have a genuine human conversation.
+
+How to start: every engagement starts with a paid Grok AI Workflow & Implementation Audit, a [45 or 60 minutes] working session booked on Sid's calendar for [£/$ fee], paid upfront through Stripe on Cal.com. 100% of the fee is credited towards a follow-on implementation engagement started within [30 days]. The fee, session length and booking link are still to be confirmed. Outgrow Advisory, Outgrow Workshop and other enquiries go through the form at https://sidjashnani.com/#contact.
+
 ## Pages
 
 - https://sidjashnani.com/outgrow-advisory/ | Outgrow Advisory in the UK: proactive selling, tracked every week
@@ -166,6 +180,7 @@ Sid Jashnani, CEO of Outgrow and Outgrow Certified Advisor, based in London.
 - https://sidjashnani.com/sales-training/ | Why most sales training fades, and what to do instead
 - https://sidjashnani.com/revenue-growth/ | Revenue growth from the customers you already have
 - https://sidjashnani.com/what-is-outgrow/ | What is Outgrow? Alex Goldfayn's method for proactive, organic sales growth
+- https://sidjashnani.com/grok-ai-consulting/ | Grok AI implementation for organisations ready to build real systems
 
 <!-- sid-blog-full:start -->
 ## Writing
