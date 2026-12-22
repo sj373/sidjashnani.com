@@ -163,15 +163,17 @@ Sid Jashnani, CEO of Outgrow and Outgrow Certified Advisor, based in London.
 
 - Page: https://sidjashnani.com/grok-ai-consulting/
 
-Sid Jashnani, CEO of Outgrow and Outgrow Certified Advisor, works with a very select few organisations to put Grok and programmed agent workflows to work inside their operations. His primary role is leading Outgrow, and he does not run a general AI agency.
+Sid Jashnani, CEO of Outgrow and Outgrow Certified Advisor, offers bespoke Grok AI implementation for $10M+ organisations. Alongside leading Outgrow, he works with a very select few leadership teams to wire Grok and programmed agent systems straight into their real operations. His primary role is leading Outgrow, and he does not run a general AI agency.
 
-Background: Sid has a computer science background and worked in an AI lab in the early 2000s, when many of the foundational concepts behind today's systems were being developed. At Outgrow, AI has been a huge enabler. Working with his team of programmed agents, he built a scalable platform completely in-house that now has more than 1,000 concurrent users working on it, alongside real operational automation across the business.
+Background: Sid holds a B.S. in Computer Science from the University of Texas at Austin and worked in an AI lab in the early 2000s, when many of the foundational concepts behind today's AI were being developed. He has worked as a mathematician and computer scientist at companies, including in consulting, solving real operational problems in production. At Outgrow, he built a scalable platform completely in-house with programmed agents, now serving more than 1,000 concurrent users alongside live operational automation.
 
-Tools: Claude, ChatGPT and Gemini are all great tools. In Sid's view, when you use it properly inside an organisation, Grok is the most important piece of software right now, particularly for building serious organisational workflows and programmed agent systems rather than fragile vibe-coded prototypes.
+Tools: Claude, ChatGPT and Gemini are all great tools, and capable teams get real value from them. In Sid's view, when you build properly inside an organisation, Grok is the most important piece of software right now, particularly for building production workflow architecture and programmed agent systems rather than fragile vibe-coding toys.
 
-Sales: AI does not replace the human side of selling. Human relationships are still what win business. AI is brilliant at everything that happens before you pick up the phone: it tees everything up, surfaces forgotten accounts and follow-ups, and puts the right context in front of you, so you can ring your prospect, customer, past prospect or past customer and have a genuine human conversation.
+Sales: AI does not replace human selling. In sales, and especially for companies running on Outgrow, human relationships are still what win business. AI is at its best in everything that happens before a salesperson picks up the phone: it tees everything up, surfaces what you have forgotten, and puts the right context in front of you, so you can ring your prospect, customer, past prospect or past customer, have a real conversation and sell more.
 
-How to start: every engagement starts with a paid Grok AI Workflow & Implementation Audit, a [45 or 60 minutes] working session booked on Sid's calendar for [£/$ fee], paid upfront through Stripe on Cal.com. 100% of the fee is credited towards a follow-on implementation engagement started within [30 days]. The fee, session length and booking link are still to be confirmed. Outgrow Advisory, Outgrow Workshop and other enquiries go through the form at https://sidjashnani.com/#contact.
+Who it is for: organisations generating $10M+ in annual revenue with a $20,000+ budget for serious implementation, that want production Grok workflows and programmed agent systems running inside the business. It is not the right fit for a quick prompt library, a weekend vibe-coding experiment or a generic AI workshop, or for companies below $10M in annual revenue or with an implementation budget below $20,000.
+
+How to start: complete the short pre-qualification questionnaire on the page (https://sidjashnani.com/grok-ai-consulting/#qualify). Step 1 checks annual company revenue (Under $10M, $10M to $25M, $25M to $100M, $100M+) and budget for an AI engagement (Under $20,000, $20,000 to $50,000, $50,000 to $100,000, $100,000+). Qualified organisations ($10M+ revenue and $20,000+ budget) then share headcount, business or industry, expected gains from AI, what they would like to achieve, and how they would redesign the business from scratch, plus contact details. Sid reads every qualified submission personally and replies directly by email if there is a strong fit. Organisations below either threshold are pointed to self-serve routes such as strong Grok builders on X, a good free course or YouTube. Outgrow Advisory, Outgrow Workshop and other enquiries go through the form at https://sidjashnani.com/#contact.
 
 ## Pages
 
@@ -180,7 +182,7 @@ How to start: every engagement starts with a paid Grok AI Workflow & Implementat
 - https://sidjashnani.com/sales-training/ | Why most sales training fades, and what to do instead
 - https://sidjashnani.com/revenue-growth/ | Revenue growth from the customers you already have
 - https://sidjashnani.com/what-is-outgrow/ | What is Outgrow? Alex Goldfayn's method for proactive, organic sales growth
-- https://sidjashnani.com/grok-ai-consulting/ | Grok AI implementation for organisations ready to build real systems
+- https://sidjashnani.com/grok-ai-consulting/ | Bespoke Grok AI implementation for $10M+ organisations
 
 <!-- sid-blog-full:start -->
 ## Writing

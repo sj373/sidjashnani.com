@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grok AI Consulting &amp; Workflow Systems | Sid Jashnani</title>
-  <meta name="description" content="Practical Grok AI workflow and agent implementation with Sid Jashnani. Book a paid working session to map real operational AI inside your business.">
+  <title>Grok AI Implementation for $10M+ Companies | Sid Jashnani</title>
+  <meta name="description" content="Bespoke Grok AI workflow and agent implementation with Sid Jashnani for $10M+ organisations. Complete the short qualification form to apply.">
   <meta name="author" content="Sid Jashnani">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
@@ -19,26 +19,156 @@
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/assets/blog.css">
   <style>
-    /* Page-only additions for the Grok AI consulting page, using the site tokens. */
-    .tbc{font-family:var(--og-font-mono);font-size:.88em;white-space:nowrap;padding:.05em .35em;border-radius:4px;background:var(--og-green-50);color:var(--og-navy);border:1px dashed var(--og-green-700)}
-    .glance{margin:0 0 1.6em;padding:clamp(18px,3vw,28px);background:var(--og-navy-50);border-left:4px solid var(--og-navy);border-radius:var(--og-radius,8px)}
-    .glance h2{margin:.1em 0 .6em;font-size:1.25rem}
-    .glance dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.55em 1.2em}
-    .glance dt{font-family:var(--og-font-head);font-weight:600;color:var(--og-navy)}
-    .glance dd{margin:0}
-    @media(max-width:560px){.glance dl{grid-template-columns:1fr;gap:.15em}.glance dd{margin:0 0 .6em}}
-    .intake{margin:0 0 1.3em;padding:clamp(18px,3vw,28px);border:1px solid var(--og-rule);border-radius:var(--og-radius,8px);background:#fff}
-    .intake h3{margin-top:0}
-    .intake ol{margin-bottom:.6em}
-    .intake .note,.booking-note,.secondary-note{font-size:var(--og-size-small);color:var(--og-steel)}
-    .cta-block{margin:2em 0 1.2em;padding:clamp(20px,3.5vw,32px);background:var(--og-navy);color:#fff;border-radius:var(--og-radius,8px)}
-    .cta-block h2{margin-top:0;color:#fff}
-    .cta-block .btn{background:#fff;color:var(--og-navy);border-color:#fff}
-    .cta-block .btn:hover{background:var(--og-navy-50)}
-    .cta-block .booking-note{color:rgba(255,255,255,.85);margin-bottom:0}
-    .cta-block .tbc{background:rgba(255,255,255,.12);color:#fff;border-color:var(--og-green)}
-    .cta-block a:not(.btn){color:#fff}
+    /* Page-only styles for the Grok AI consulting landing page, built on the site tokens. */
+    .btn-green{background:var(--og-green);color:var(--og-navy)}
+    .btn-green:hover{background:var(--og-green-700);color:var(--og-navy-900)}
+    .btn-ghost{background:transparent;color:var(--og-navy);border-color:var(--og-navy)}
+    .btn-ghost:hover{background:var(--og-navy-50)}
+    .btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+    .btn-outline-light:hover{background:rgba(255,255,255,.1)}
+    button.btn:disabled{opacity:.6;cursor:wait}
+    .btn:focus-visible{outline:2px solid var(--og-green);outline-offset:3px}
+    section[id]{scroll-margin-top:80px}
+
+    /* Hero */
+    .hero{padding:clamp(36px,6vw,80px) 0 clamp(32px,5vw,64px)}
+    .hero .crumb{font-size:var(--og-size-small);color:var(--og-navy);margin:0 0 var(--og-space-6)}
+    .hero .crumb a{font-family:var(--og-font-head);font-weight:600;color:var(--og-navy);text-underline-offset:3px}
+    .hero-grid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+    @media(min-width:960px){.hero-grid{grid-template-columns:1.35fr 1fr}}
+    .hero h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:700;line-height:1.08;margin:0 0 var(--og-space-5);max-width:18ch}
+    .hero .sub{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.5;max-width:54ch;margin:0 0 var(--og-space-6)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .qualifiers{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin:var(--og-space-5) 0 0}
+    .qualifiers li{font-family:var(--og-font-head);font-weight:600;font-size:13px;color:var(--og-navy);background:var(--og-navy-50);border-radius:999px;padding:6px 12px}
+    .hero-card{background:var(--og-navy);color:#fff;border-radius:16px;padding:clamp(22px,3vw,32px)}
+    .hero-card h2{color:#fff;font-size:1.05rem;font-weight:600;margin:0 0 var(--og-space-4)}
+    .hero-card ol{list-style:none;counter-reset:s;display:grid;gap:14px;margin:0}
+    .hero-card li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;font-size:var(--og-size-body);line-height:1.45;color:rgba(255,255,255,.9)}
+    .hero-card li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--og-green);color:var(--og-navy);font-family:var(--og-font-head);font-weight:700;display:grid;place-items:center;font-size:14px}
+    .hero-card li strong{color:#fff;display:block;font-family:var(--og-font-head);font-weight:600}
+    .hero-card .fine{margin:var(--og-space-5) 0 0;font-size:13px;color:rgba(255,255,255,.7)}
+
+    /* Proof strip */
+    .proof{padding:0 0 clamp(40px,6vw,72px)}
+    .proof-grid{display:grid;gap:16px;grid-template-columns:1fr}
+    @media(min-width:640px){.proof-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1040px){.proof-grid{grid-template-columns:repeat(4,1fr)}}
+    .proof-card{border:1px solid var(--og-rule);border-top:4px solid var(--og-navy);border-radius:12px;padding:22px 20px;background:#fff;box-shadow:0 8px 24px rgba(1,42,106,.05)}
+    .proof-card .num{font-family:var(--og-font-mono);font-size:12px;letter-spacing:.06em;color:var(--og-green-700);margin:0 0 10px}
+    .proof-card h3{font-size:1.05rem;line-height:1.3;font-weight:600;margin:0 0 8px}
+    .proof-card p{font-size:var(--og-size-small);line-height:1.55;margin:0;color:var(--og-ink)}
+
+    /* Body blocks */
+    .block{padding:clamp(44px,6vw,80px) 0}
+    .block.tint{background:var(--og-navy-50)}
+    .block-head{max-width:760px;margin:0 0 clamp(24px,3vw,40px)}
+    .block h2{font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.18;font-weight:700;margin:0 0 var(--og-space-4)}
+    .block .intro{font-size:1.1rem;line-height:1.55;margin:0}
+    .split{display:grid;gap:20px}
+    @media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+    .panel{border-radius:14px;padding:clamp(22px,3vw,32px);background:#fff;border:1px solid var(--og-rule)}
+    .panel.dark{background:var(--og-navy);color:#fff;border-color:var(--og-navy)}
+    .panel.dark h3{color:#fff}
+    .panel.muted{background:#F6F7F9}
+    .panel h3{font-size:1.2rem;font-weight:600;margin:0 0 12px}
+    .panel p{margin:0 0 12px;font-size:1rem;line-height:1.6}
+    .panel p:last-child{margin-bottom:0}
+    .tag{display:inline-block;font-family:var(--og-font-head);font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;padding:4px 10px;border-radius:999px}
+    .tag.good{background:var(--og-green-50);color:var(--og-navy)}
+    .tag.bad{background:#ECEEF2;color:var(--og-steel)}
+    .tag.light{background:rgba(255,255,255,.12);color:#fff}
+    .points{list-style:none;display:grid;gap:14px;margin:clamp(20px,3vw,32px) 0 0;padding:0}
+    @media(min-width:860px){.points.three{grid-template-columns:repeat(3,1fr)}}
+    .points li{border-left:3px solid var(--og-green);padding:2px 0 2px 16px;font-size:1rem;line-height:1.55}
+    .points li strong{font-family:var(--og-font-head);font-weight:600;color:var(--og-navy);display:block;margin-bottom:2px}
+    .flow{display:grid;gap:12px;margin:clamp(20px,3vw,32px) 0 0}
+    @media(min-width:860px){.flow{grid-template-columns:repeat(4,1fr)}}
+    .flow div{background:#fff;border:1px solid var(--og-rule);border-radius:12px;padding:18px}
+    .flow div:last-child{background:var(--og-navy);color:#fff;border-color:var(--og-navy)}
+    .flow .step-n{font-family:var(--og-font-mono);font-size:12px;color:var(--og-green-700);display:block;margin-bottom:6px}
+    .flow div:last-child .step-n{color:var(--og-green)}
+    .flow strong{font-family:var(--og-font-head);font-weight:600;color:var(--og-navy);display:block;margin-bottom:4px}
+    .flow div:last-child strong{color:#fff}
+    .flow p{margin:0;font-size:var(--og-size-small);line-height:1.5}
+    .checks,.crosses{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+    .checks li,.crosses li{position:relative;padding-left:30px;font-size:1rem;line-height:1.55}
+    .checks li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:50%;background:var(--og-green)}
+    .checks li::after{content:"";position:absolute;left:6px;top:.55em;width:5px;height:9px;border:solid var(--og-navy);border-width:0 2px 2px 0;transform:rotate(45deg)}
+    .crosses li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:50%;background:#D9DDE5}
+    .crosses li::after{content:"";position:absolute;left:5px;top:calc(.35em + 8px);width:8px;height:2px;background:var(--og-steel)}
+
+    /* Qualification */
+    .qualify{background:var(--og-navy);color:#fff;padding:clamp(48px,7vw,88px) 0}
+    .qualify h2{color:#fff}
+    .qualify .block-head p{color:rgba(255,255,255,.85)}
+    .qualify .eyebrow{color:var(--og-green)}
+    .qcard{background:#fff;color:var(--og-ink);border-radius:16px;padding:clamp(20px,3.5vw,40px);box-shadow:0 24px 60px rgba(0,0,0,.25);max-width:880px;scroll-margin-top:84px}
+    .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 clamp(22px,3vw,32px);padding:0}
+    .steps li{font-family:var(--og-font-head);font-weight:600;font-size:12px;color:var(--og-steel);padding-top:12px;border-top:4px solid #E3E7EE;line-height:1.3}
+    .steps li span{display:block;font-family:var(--og-font-mono);font-weight:500;font-size:11px;letter-spacing:.06em}
+    .steps li.is-active,.steps li.is-done{color:var(--og-navy);border-top-color:var(--og-green)}
+    .qstep[hidden],.outcome[hidden]{display:none}
+    .qstep h3,.outcome h3{font-size:clamp(1.25rem,2.4vw,1.55rem);font-weight:600;margin:0 0 6px}
+    .qstep .hint{font-size:var(--og-size-small);color:var(--og-steel);margin:0 0 var(--og-space-5)}
+    .qform fieldset{border:0;margin:0 0 var(--og-space-6);padding:0;min-width:0}
+    .qform legend,.qform .lbl{display:block;font-family:var(--og-font-head);font-weight:600;font-size:1rem;color:var(--og-navy);margin:0 0 8px;padding:0}
+    .req{color:var(--og-navy)}
+    .help{font-size:var(--og-size-small);color:var(--og-steel);margin:0 0 10px;line-height:1.45}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(min-width:700px){.choices{grid-template-columns:repeat(4,1fr)}}
+    .choice{position:relative}
+    .choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+    .choice label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:12px 10px;border:1.5px solid #D5DBE6;border-radius:10px;font-family:var(--og-font-head);font-weight:600;font-size:15px;color:var(--og-navy);background:#fff;cursor:pointer;transition:border-color 120ms,background-color 120ms,box-shadow 120ms}
+    .choice label:hover{border-color:var(--og-navy);background:var(--og-navy-50)}
+    .choice input:checked+label{border-color:var(--og-navy);background:var(--og-navy);color:#fff;box-shadow:0 6px 16px rgba(1,42,106,.18)}
+    .choice input:focus-visible+label{outline:2px solid var(--og-green);outline-offset:3px}
+    .field{margin:0 0 var(--og-space-5)}
+    .field input,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--og-ink);background:#fff;border:1.5px solid #D5DBE6;border-radius:10px;padding:12px 14px}
+    .field textarea{min-height:110px;resize:vertical;line-height:1.5}
+    .field input:focus,.field textarea:focus{outline:none;border-color:var(--og-navy);box-shadow:0 0 0 3px rgba(109,191,91,.35)}
+    .field .help{margin:6px 0 0}
+    .row2{display:grid;gap:0 16px}
+    @media(min-width:700px){.row2{grid-template-columns:1fr 1fr}}
+    .reset-challenge{background:var(--og-navy-50);border-left:4px solid var(--og-green);border-radius:10px;padding:18px 18px 4px;margin:0 0 var(--og-space-5)}
+    .reset-challenge .lbl{font-size:1.08rem}
+    .reset-challenge textarea{background:#fff}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px}
+    .err{display:none;margin:0 0 var(--og-space-4);padding:12px 14px;border-radius:8px;background:#FBEAEA;color:#8A1F1F;font-family:var(--og-font-head);font-weight:600;font-size:var(--og-size-small)}
+    .err.is-on{display:block}
+    .hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+    .turnstile-slot{margin:0 0 var(--og-space-5)}
+    .turnstile-slot:empty{display:none}
+    .privacy{font-size:13px;color:var(--og-steel);margin:var(--og-space-4) 0 0}
+    .outcome{border-radius:12px;padding:clamp(20px,3vw,28px)}
+    .outcome.ok{background:var(--og-green-50);border:1px solid #CFE6C8}
+    .outcome.offramp{background:var(--og-navy-50);border:1px solid #D9E1EE}
+    .outcome p{margin:0 0 12px;font-size:1rem;line-height:1.6}
+    .outcome .actions{margin-top:8px}
+    .preview-note{font-size:13px;color:var(--og-steel);border-top:1px dashed #B9C4D6;padding-top:10px;margin-top:14px}
+    .js-only{display:none}
+    .no-js .js-only{display:block}
+
+    /* FAQ and final CTA */
+    .faq{padding:clamp(44px,6vw,80px) 0}
+    .faq-list{max-width:860px;border-top:1px solid var(--og-rule)}
+    .faq-list details{border-bottom:1px solid var(--og-rule);padding:18px 0}
+    .faq-list summary{cursor:pointer;font-family:var(--og-font-head);font-weight:600;font-size:1.08rem;color:var(--og-navy);list-style:none;display:flex;justify-content:space-between;gap:16px}
+    .faq-list summary::-webkit-details-marker{display:none}
+    .faq-list summary::after{content:"+";font-weight:500;color:var(--og-green-700);flex:none}
+    .faq-list details[open] summary::after{content:"\2212"}
+    .faq-list details p{margin:12px 0 0;font-size:1rem;line-height:1.6;max-width:72ch}
+    .final{background:var(--og-navy-900);color:#fff;padding:clamp(44px,6vw,72px) 0}
+    .final h2{color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 var(--og-space-4);max-width:24ch}
+    .final p{color:rgba(255,255,255,.85);max-width:64ch;margin:0 0 var(--og-space-6)}
+    .secondary-note{margin:clamp(28px,4vw,40px) 0 0;padding-top:var(--og-space-5);border-top:1px solid rgba(255,255,255,.14);font-size:var(--og-size-small);color:rgba(255,255,255,.72);max-width:72ch}
+    .secondary-note a{color:#fff;text-underline-offset:3px}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
+  <script data-cfasync="false">
+    window.SID_FORM_LOADED_AT = Date.now();
+    window.SID_TURNSTILE_SITE_KEY = "0x4AAAAAAFfqKdXejbHSDzYp";
+  </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YF4Y5T2LR7" data-cfasync="false"></script>
   <script data-cfasync="false">
     window.dataLayer = window.dataLayer || [];
@@ -51,15 +181,15 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sid Jashnani">
   <meta property="og:url" content="https://sidjashnani.com/grok-ai-consulting/">
-  <meta property="og:title" content="Grok AI Consulting &amp; Workflow Systems | Sid Jashnani">
-  <meta property="og:description" content="Practical Grok AI workflow and agent implementation with Sid Jashnani. Book a paid working session to map real operational AI inside your business.">
+  <meta property="og:title" content="Grok AI Implementation for $10M+ Companies | Sid Jashnani">
+  <meta property="og:description" content="Bespoke Grok AI workflow and agent implementation with Sid Jashnani for $10M+ organisations. Complete the short qualification form to apply.">
   <meta property="og:image" content="https://sidjashnani.com/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Grok AI Consulting &amp; Workflow Systems | Sid Jashnani">
-  <meta name="twitter:description" content="Practical Grok AI workflow and agent implementation with Sid Jashnani. Book a paid working session to map real operational AI inside your business.">
+  <meta name="twitter:title" content="Grok AI Implementation for $10M+ Companies | Sid Jashnani">
+  <meta name="twitter:description" content="Bespoke Grok AI workflow and agent implementation with Sid Jashnani for $10M+ organisations. Complete the short qualification form to apply.">
   <meta name="twitter:image" content="https://sidjashnani.com/assets/og-image.jpg">
   <script type="application/ld+json">
 {
@@ -79,8 +209,8 @@
       "@type": "WebPage",
       "@id": "https://sidjashnani.com/grok-ai-consulting/#webpage",
       "url": "https://sidjashnani.com/grok-ai-consulting/",
-      "name": "Grok AI Consulting & Workflow Systems | Sid Jashnani",
-      "description": "Practical Grok AI workflow and agent implementation with Sid Jashnani. Book a paid working session to map real operational AI inside your business.",
+      "name": "Grok AI Implementation for $10M+ Companies | Sid Jashnani",
+      "description": "Bespoke Grok AI workflow and agent implementation with Sid Jashnani for $10M+ organisations. Complete the short qualification form to apply.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://sidjashnani.com/#website"
@@ -113,7 +243,7 @@
         "cssSelector": [
           "h1",
           ".speakable-intro",
-          "#glance"
+          "#proof-list"
         ]
       }
     },
@@ -126,12 +256,18 @@
       "jobTitle": "CEO of Outgrow and Outgrow Certified Advisor",
       "url": "https://sidjashnani.com/",
       "image": "https://sidjashnani.com/assets/photos/sid-portrait-1200.jpg",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "The University of Texas at Austin"
+      },
       "knowsAbout": [
         "Grok AI",
         "Grok AI Implementation",
         "AI Workflow Architecture",
         "Programmed AI Agents",
         "Operational AI Automation",
+        "Computer Science",
+        "Mathematics",
         "B2B Sales Operating Systems",
         "Outgrow Sales Operating System"
       ],
@@ -151,11 +287,11 @@
     {
       "@type": "Service",
       "@id": "https://sidjashnani.com/grok-ai-consulting/#service",
-      "name": "Grok AI Workflow & Implementation Audit",
+      "name": "Bespoke Grok AI Implementation for $10M+ Organisations",
       "alternateName": "Grok AI Consulting and Workflow Implementation",
-      "serviceType": "Grok AI Consulting and Workflow Implementation",
+      "serviceType": "Bespoke Grok AI workflow and programmed agent implementation",
       "url": "https://sidjashnani.com/grok-ai-consulting/",
-      "description": "Practical Grok AI workflow and agent implementation with Sid Jashnani. Book a paid working session to map real operational AI inside your business.",
+      "description": "Bespoke implementation of production Grok AI workflows and programmed agent systems wired into the operations of organisations generating $10M+ in annual revenue with a $20,000+ implementation budget. Enquiries are pre-qualified through a short on-page questionnaire.",
       "provider": {
         "@id": "https://sidjashnani.com/#sid"
       },
@@ -167,7 +303,12 @@
       ],
       "audience": {
         "@type": "BusinessAudience",
-        "audienceType": "Founders, CEOs and B2B leadership teams"
+        "audienceType": "Leadership teams at organisations with $10M+ in annual revenue",
+        "yearlyRevenue": {
+          "@type": "QuantitativeValue",
+          "minValue": 10000000,
+          "unitText": "USD"
+        }
       },
       "mainEntityOfPage": {
         "@id": "https://sidjashnani.com/grok-ai-consulting/#webpage"
@@ -186,31 +327,31 @@
           "name": "How does this fit alongside your role as CEO of Outgrow?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "My primary commitment is always my role as CEO of Outgrow and Outgrow Certified Advisor. Because of that, I only work with a very select few organisations on Grok AI implementation at any given time. Starting with a focused paid working session keeps my diary protected and ensures we only take on deeper build work where there is a clear fit."
+            "text": "My primary focus is always leading Outgrow as CEO of Outgrow and Outgrow Certified Advisor. That is why I work with only a very select few organisations on bespoke Grok AI implementation at any one time and qualify every enquiry upfront before taking on new work."
           }
         },
         {
           "@type": "Question",
-          "name": "Why is the initial session paid rather than free?",
+          "name": "Why do you set a $10M revenue and $20,000 budget minimum?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because it is a working session, not a sales call. Paying [£/$ fee] upfront filters for leaders who are serious about implementing real AI workflows inside their business, gives you direct access to my calendar and means you get candid, practical advice from minute one with zero obligation to buy anything afterwards."
+            "text": "Building real operational workflows and programmed agent systems requires genuine engineering time and leadership commitment. Companies at $10M+ in annual revenue with a $20,000+ implementation budget have the operational complexity where bespoke AI systems pay back meaningfully, whereas smaller teams are usually much better served starting with self-serve resources."
           }
         },
         {
           "@type": "Question",
-          "name": "What happens after the session, and how does the credit work?",
+          "name": "What does an implementation engagement actually build?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "After our [45 or 60 minutes] together, you are free to take the recommendations and run with them internally. If we both decide it makes sense to work together on implementation and you kick off a follow-on engagement within [30 days], 100% of the [£/$ fee] you paid for the session is credited towards that engagement."
+            "text": "We design and implement production Grok workflows and programmed agent systems wired into your existing operations. That includes operational automation, internal research pipelines and sales-support workflows that surface the right context so your team can focus on human relationships and closing business."
           }
         },
         {
           "@type": "Question",
-          "name": "Do we already need to be using Grok before we book?",
+          "name": "Do we already need to be using Grok before we apply?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Many of the leaders I speak with are currently using ChatGPT, Claude or Gemini, or have not settled on a proper setup yet. We will look at what you already have in place and map out where Grok and programmed agent workflows make the biggest practical difference for your organisation."
+            "text": "No. Many leadership teams who apply are currently using ChatGPT, Claude or Gemini, or have not yet settled on a structured setup. We look at what you already run and map out where Grok and programmed agents will make the biggest practical difference."
           }
         }
       ]
@@ -253,96 +394,328 @@
   </div>
 </nav>
 <main id="main">
-  <article>
-  <header class="essay">
-    <nav aria-label="Breadcrumb">
-      <p class="origin"><a href="/">Home</a> · Grok AI Consulting</p>
-    </nav>
-    <h1>Grok AI implementation for organisations ready to build real systems</h1>
-  </header>
-  <div class="essay prose">
-    <p class="speakable-intro lead">I am Sid Jashnani, <a href="/#about">CEO of Outgrow and Outgrow Certified Advisor</a>. Alongside my primary role leading Outgrow, I work with a very select few organisations to put Grok and programmed agent workflows to work inside their operations. Book a paid working session directly on my calendar to map out what is worth building in your business.</p>
 
-    <section class="glance" id="glance" aria-labelledby="glance-h">
-      <h2 id="glance-h">At a glance</h2>
-      <dl>
-        <dt>Who it is for</dt>
-        <dd>A very select few organisations where the leadership team is serious about building real AI automation into the way the business runs.</dd>
-        <dt>Focus</dt>
-        <dd>Grok-led workflows and programmed agent systems that fit cleanly into the way your people already work.</dd>
-        <dt>Who you work with</dt>
-        <dd>Sid Jashnani, CEO of Outgrow and Outgrow Certified Advisor, with a computer science background and early-2000s AI lab experience.</dd>
-        <dt>Session format</dt>
-        <dd>A paid Grok AI Workflow &amp; Implementation Audit: a <span class="tbc">[45 or 60 minutes]</span> working session for <span class="tbc">[£/$ fee]</span>, paid upfront through Stripe on Cal.com, with 100% of the fee credited towards a follow-on engagement started within <span class="tbc">[30 days]</span>.</dd>
-        <dt>Best for</dt>
-        <dd>Leaders who want practical operational workflows and agent systems designed by someone who builds and runs them every day.</dd>
-      </dl>
-    </section>
-
-    <p>If you run a serious business and you are tired of watching people play with AI toys while your actual operations stay stuck in spreadsheets, inboxes and manual follow-up, this page is for you.</p>
-    <p>Most business leaders I speak with already know AI matters. Their teams have tried a few chat windows, drafted a handful of emails and maybe built a rough prototype on a Friday afternoon that nobody touched again on Monday. What they actually want is dependable software and workflow architecture running quietly inside the business every day, taking real operational load off their people and making the organisation sharper.</p>
-    <p>My primary focus is my work as CEO of Outgrow and Outgrow Certified Advisor. Because of that, I do not run a general AI agency and I do not take on a long roster of clients. I work with a very select few organisations where the leadership team is serious about building real AI automation into the way the business runs. If you are looking for a flashy demo, a weekend vibe-coding experiment or a slide deck full of predictions about the future, I am the wrong person to call. If you want practical operational workflows and agent systems designed by someone who actually builds and runs them every day, we should talk.</p>
-
-    <section aria-labelledby="why-build-h">
-    <h2 id="why-build-h">Why I build this way</h2>
-    <p>My interest in AI did not start when chatbots hit the news. I have a computer science background and worked in an AI lab in the early 2000s, back when many of the foundational concepts behind today&#x27;s systems were being developed. Having lived through both the theory and the engineering side makes it fairly easy to spot the difference between something that looks clever in a five-minute demonstration and something that holds up under real daily use.</p>
-    <p>At Outgrow, AI has been a huge enabler for us. Working with my team of programmed agents, I built a scalable platform completely in-house that now has more than 1,000 concurrent users working on it, alongside real operational automation running across the business. Everything I advise other leaders on comes straight from building, breaking, fixing and running those systems in production, rather than reading about them from the sidelines.</p>
-    </section>
-
-    <section aria-labelledby="why-grok-h">
-    <h2 id="why-grok-h">Why Grok sits at the centre of my work</h2>
-    <p>Let me be straightforward about the tools. Claude, ChatGPT and Gemini are all great tools, and plenty of capable teams get good mileage out of them. Even so, when you use it properly inside an organisation, Grok is the most important piece of software right now.</p>
-    <p>The difference shows up when you move past casual prompting and start wiring AI into real workflows and programmed agent systems. Too much of the current conversation around AI gets bogged down in vibe-coding nonsense, where someone stitches together a fragile toy that falls over the moment a real customer or colleague relies on it. Used properly, Grok allows you to build serious organisational workflows that handle research, preparation, internal coordination and repeatable operational tasks reliably, day after day.</p>
-    <p>That is where I spend my time with the few organisations I take on. We look at where your team is losing hours to repetitive prep work, missed handoffs and fragmented information, and we design Grok-led workflows and agent systems that fit cleanly into the way your people already work.</p>
-    </section>
-
-    <section aria-labelledby="sales-h">
-    <h2 id="sales-h">Where AI fits in human-led sales</h2>
-    <p>Because I spend most of my working week running <a href="/what-is-outgrow/">Outgrow</a>, people often ask me whether AI replaces the human side of selling. My answer is a firm no. In sales, and especially for companies running on Outgrow, human relationships are still what win business. Nobody buys from a trusted supplier because an automated sequence pestered them five times in a week.</p>
-    <p>Where AI is brilliant is in everything that happens before you pick up the phone. A well-built workflow tees everything up for you, surfaces the accounts and follow-ups you have forgotten and puts the right context straight in front of you at the moment you need it. That way, instead of spending forty minutes hunting through old notes and emails, you can pick up the phone and ring your prospect, customer, past prospect or past customer, have a genuine human conversation and sell more.</p>
-    <p>That same principle holds across the rest of your business. Good AI systems do not try to imitate human judgement or relationships. They clear away the operational clutter so your best people spend more of their day doing the work only humans can do.</p>
-    </section>
-
-    <section aria-labelledby="session-h">
-    <h2 id="session-h">How the paid working session works</h2>
-    <p>Every engagement starts with a paid <strong>Grok AI Workflow &amp; Implementation Audit</strong>. It is a <span class="tbc">[45 or 60 minutes]</span> working session booked directly onto my calendar for <span class="tbc">[£/$ fee]</span>, paid upfront through Stripe on Cal.com.</p>
-    <p>We skip the sales pitch and get straight to work on your business. Before we meet, you answer a few short intake questions so I arrive prepared and we do not waste the first twenty minutes covering basic background. During the session, we look closely at your current operations, where Grok and programmed agent workflows can make a genuine operational difference, what you should build first and what is not worth automating yet.</p>
-    <p>You walk away with a clear, honest view of your best starting point and a practical plan you can hand to your own team to build. If it makes sense for us to work together on implementation and you start a follow-on engagement within <span class="tbc">[30 days]</span>, 100% of your <span class="tbc">[£/$ fee]</span> session fee is credited towards that work.</p>
-
-    <div class="intake" id="intake" aria-labelledby="intake-h">
-      <h3 id="intake-h">What you will answer when you book</h3>
-      <ol>
-        <li>What does your organisation do, roughly how big is your team and what is your role?</li>
-        <li>Which two or three operational bottlenecks or manual workflows are costing your team the most time right now?</li>
-        <li>What AI tools, CRMs or core operational systems does your team already use day to day?</li>
-        <li>What would make this <span class="tbc">[45 or 60 minutes]</span> session a clear win for you by the time we hang up?</li>
-      </ol>
-      <p class="note">These short questions sit on the booking form, so I arrive prepared and the session stays productive from minute one.</p>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb"><p class="crumb"><a href="/">Home</a> · Grok AI Consulting</p></nav>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Grok AI consulting · Select organisations only</p>
+          <h1 id="hero-h">Bespoke Grok AI implementation for $10M+ organisations</h1>
+          <p class="sub speakable-intro">I am Sid Jashnani, CEO of Outgrow and Outgrow Certified Advisor. Alongside leading Outgrow, I work with a very select few leadership teams to wire Grok and programmed agent systems straight into their real operations.</p>
+          <div class="hero-actions">
+            <a class="btn btn-green" href="#qualify">Check if we are a fit</a>
+          </div>
+          <ul class="qualifiers" aria-label="Who this is for">
+            <li>$10M+ annual revenue</li>
+            <li>$20,000+ engagement budget</li>
+            <li>Select organisations only</li>
+          </ul>
+        </div>
+        <aside class="hero-card" aria-label="How the qualification works">
+          <h2>How it works</h2>
+          <ol>
+            <li><span><strong>Step 1: Fit check</strong>Tell me your annual revenue and AI engagement budget.</span></li>
+            <li><span><strong>Step 2: Business and vision</strong>Share your team, your industry and what you want AI to change.</span></li>
+            <li><span><strong>Step 3: Your details</strong>Qualified submissions come straight to me privately.</span></li>
+          </ol>
+          <p class="fine">Three short steps, about three minutes.</p>
+        </aside>
+      </div>
     </div>
-    </section>
+  </section>
 
-    <section id="faq" aria-labelledby="faq-h">
-      <h2 id="faq-h">FAQs</h2>
-      <h3>How does this fit alongside your role as CEO of Outgrow?</h3>
-      <p>My primary commitment is always my role as CEO of Outgrow and Outgrow Certified Advisor. Because of that, I only work with a very select few organisations on Grok AI implementation at any given time. Starting with a focused paid working session keeps my diary protected and ensures we only take on deeper build work where there is a clear fit.</p>
-      <h3>Why is the initial session paid rather than free?</h3>
-      <p>Because it is a working session, not a sales call. Paying <span class="tbc">[£/$ fee]</span> upfront filters for leaders who are serious about implementing real AI workflows inside their business, gives you direct access to my calendar and means you get candid, practical advice from minute one with zero obligation to buy anything afterwards.</p>
-      <h3>What happens after the session, and how does the credit work?</h3>
-      <p>After our <span class="tbc">[45 or 60 minutes]</span> together, you are free to take the recommendations and run with them internally. If we both decide it makes sense to work together on implementation and you kick off a follow-on engagement within <span class="tbc">[30 days]</span>, 100% of the <span class="tbc">[£/$ fee]</span> you paid for the session is credited towards that engagement.</p>
-      <h3>Do we already need to be using Grok before we book?</h3>
-      <p>No. Many of the leaders I speak with are currently using ChatGPT, Claude or Gemini, or have not settled on a proper setup yet. We will look at what you already have in place and map out where Grok and programmed agent workflows make the biggest practical difference for your organisation.</p>
-    </section>
+  <section class="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <h2 id="proof-h" class="sr-only">Why work with me on Grok AI</h2>
+      <div class="proof-grid" id="proof-list">
+        <div class="proof-card">
+          <p class="num">01</p>
+          <h3>Computer Science at UT Austin</h3>
+          <p>B.S. in Computer Science, University of Texas at Austin.</p>
+        </div>
+        <div class="proof-card">
+          <p class="num">02</p>
+          <h3>Early-2000s AI Lab</h3>
+          <p>Worked in an AI lab in the early 2000s when many of the foundational concepts behind today's AI were being developed.</p>
+        </div>
+        <div class="proof-card">
+          <p class="num">03</p>
+          <h3>Mathematician &amp; Computer Scientist</h3>
+          <p>Worked as a mathematician and computer scientist at companies, including in consulting, solving real operational problems in production.</p>
+        </div>
+        <div class="proof-card">
+          <p class="num">04</p>
+          <h3>1,000+ Concurrent Users Built In-House</h3>
+          <p>Built a scalable platform completely in-house at Outgrow with programmed agents, now serving more than 1,000 concurrent users alongside live operational automation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="cta-block" id="book-session" aria-labelledby="cta-h">
-      <h2 id="cta-h">Book your Grok AI Workflow &amp; Implementation Audit</h2>
-      <p>Reserve a <span class="tbc">[45 or 60 minutes]</span> working session directly on my calendar for <span class="tbc">[£/$ fee]</span>. Payment is taken upfront via Stripe when you pick your time, and 100% of the fee is credited towards any follow-on implementation engagement started within <span class="tbc">[30 days]</span>.</p>
-      <p><a class="btn" href="#book-session">Book your paid working session (<span class="tbc">[£/$ fee]</span>)</a></p>
-      <p class="booking-note">The Cal.com and Stripe booking link will be connected here once the session fee and length are confirmed.</p>
-    </section>
+  <section class="block tint" aria-labelledby="why-grok-h">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">Why Grok</p>
+        <h2 id="why-grok-h">Why Grok, and why real systems matter</h2>
+      </div>
+      <div class="split">
+        <div class="panel dark">
+          <p class="tag light">Production systems</p>
+          <h3>Grok, used properly inside an organisation</h3>
+          <p>Claude, ChatGPT and Gemini are all great tools, and capable teams get real value from them. Even so, when you build properly inside an organisation, Grok is the most important piece of software right now.</p>
+          <p>I build production workflow architecture and programmed agent systems designed to run quietly inside your business every day.</p>
+        </div>
+        <div class="panel muted">
+          <p class="tag bad">Where most efforts stall</p>
+          <h3>Chat windows and vibe-coding toys</h3>
+          <p>Most corporate AI efforts stall at casual chat windows or fragile vibe-coding toys that break the moment a real team depends on them.</p>
+        </div>
+      </div>
+      <ul class="points three">
+        <li><strong>Built for production:</strong> Dependable Grok workflows and programmed agents wired into your actual operations, rather than weekend prototypes.</li>
+        <li><strong>Designed by a builder:</strong> Everything I implement comes from engineering and running live systems at scale, not reading about AI from the sidelines.</li>
+        <li><strong>Focused on real bottlenecks:</strong> We target the repetitive preparation, research, internal handoffs and operational clutter costing your team hours every week.</li>
+      </ul>
+    </div>
+  </section>
 
-    <p class="secondary-note">Looking for <a href="/outgrow-advisory/">Outgrow Advisory</a>, an <a href="/outgrow-workshop/">Outgrow Workshop</a> or another enquiry unrelated to Grok AI implementation? Please use the enquiry form on the homepage at <a href="/#contact">sidjashnani.com/#contact</a> and I will reply personally.</p>
-  </div>
-  </article>
+  <section class="block" aria-labelledby="sales-h">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">AI and sales</p>
+        <h2 id="sales-h">AI in sales, and why human relationships still win</h2>
+        <p class="intro">Because my primary role is CEO of Outgrow and Outgrow Certified Advisor, leaders often ask whether AI replaces human selling. It does not. In sales, and especially for companies running on Outgrow, human relationships are still what win business.</p>
+      </div>
+      <p class="intro"><strong>AI is at its best in everything that happens before a salesperson picks up the phone:</strong></p>
+      <div class="flow">
+        <div><span class="step-n">01</span><strong>Tees everything up</strong><p>Gathers the account history, recent activity and open threads before you start your day.</p></div>
+        <div><span class="step-n">02</span><strong>Surfaces what you have forgotten</strong><p>Flags quiet accounts, open quotes and lapsed relationships that slip through the cracks during a busy week.</p></div>
+        <div><span class="step-n">03</span><strong>Puts the right context in front of you</strong><p>Gives you what you need in seconds so you are ready for a real conversation.</p></div>
+        <div><span class="step-n">04</span><strong>You still make the call</strong><p>Pick up the phone and ring your prospect, customer, past prospect or past customer, have a real conversation and sell more.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint" aria-labelledby="fit-h">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">Fit</p>
+        <h2 id="fit-h">Who this is for, and who it is not for</h2>
+        <p class="intro">My primary commitment is always leading Outgrow as CEO of Outgrow and Outgrow Certified Advisor. Because of that, I work with only a very select few organisations on bespoke Grok AI implementation.</p>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <p class="tag good">This is built for you if</p>
+          <h3>You are ready to build real systems</h3>
+          <ul class="checks">
+            <li>Your organisation generates <strong>$10M+ in annual revenue</strong>.</li>
+            <li>You have a <strong>$20,000+ budget</strong> allocated for serious implementation.</li>
+            <li>You want production Grok workflows and programmed agent systems running inside your business, rather than a slide deck or a shiny demonstration.</li>
+          </ul>
+        </div>
+        <div class="panel muted">
+          <p class="tag bad">This is not the right fit if</p>
+          <h3>You are looking for something lighter</h3>
+          <ul class="crosses">
+            <li>You are looking for a quick prompt library, a weekend vibe-coding experiment or a generic AI workshop.</li>
+            <li>Your company is currently below $10M in annual revenue or your implementation budget sits below $20,000.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="qualify" id="qualify" aria-labelledby="qualify-h">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">Qualification</p>
+        <h2 id="qualify-h">See if bespoke Grok AI implementation is the right fit</h2>
+        <p>Answer these short questions honestly so I can see where your business stands and what you want to build. Qualified submissions come straight to me privately.</p>
+      </div>
+
+      <div class="qcard">
+        <ol class="steps" id="q-steps" aria-label="Qualification progress">
+          <li data-step="1" class="is-active" aria-current="step"><span>Step 1 of 3</span>Fit check</li>
+          <li data-step="2"><span>Step 2 of 3</span>Business and vision</li>
+          <li data-step="3"><span>Step 3 of 3</span>Your details</li>
+        </ol>
+
+        <form class="qform" id="qualify-form" action="/api/enquiry" method="post" accept-charset="UTF-8" novalidate>
+          <div class="qstep" id="q-step-1" data-step="1">
+            <h3>Step 1: Fit check</h3>
+            <p class="hint">Two quick questions to see whether we are likely to be a fit.</p>
+            <p class="err" id="err-1" role="alert"></p>
+
+            <fieldset>
+              <legend id="rev-legend">Annual company revenue <span class="req">*</span></legend>
+              <div class="choices" role="radiogroup" aria-labelledby="rev-legend">
+                <div class="choice"><input type="radio" name="revenue" id="rev-1" value="Under $10M" required><label for="rev-1">Under $10M</label></div>
+                <div class="choice"><input type="radio" name="revenue" id="rev-2" value="$10M to $25M"><label for="rev-2">$10M to $25M</label></div>
+                <div class="choice"><input type="radio" name="revenue" id="rev-3" value="$25M to $100M"><label for="rev-3">$25M to $100M</label></div>
+                <div class="choice"><input type="radio" name="revenue" id="rev-4" value="$100M+"><label for="rev-4">$100M+</label></div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend id="bud-legend">Budget for an AI engagement <span class="req">*</span></legend>
+              <div class="choices" role="radiogroup" aria-labelledby="bud-legend">
+                <div class="choice"><input type="radio" name="budget" id="bud-1" value="Under $20,000" required><label for="bud-1">Under $20,000</label></div>
+                <div class="choice"><input type="radio" name="budget" id="bud-2" value="$20,000 to $50,000"><label for="bud-2">$20,000 to $50,000</label></div>
+                <div class="choice"><input type="radio" name="budget" id="bud-3" value="$50,000 to $100,000"><label for="bud-3">$50,000 to $100,000</label></div>
+                <div class="choice"><input type="radio" name="budget" id="bud-4" value="$100,000+"><label for="bud-4">$100,000+</label></div>
+              </div>
+            </fieldset>
+
+            <div class="actions">
+              <button class="btn btn-secondary" type="button" id="to-step-2">Continue</button>
+            </div>
+          </div>
+
+          <div class="outcome offramp" id="q-offramp" hidden tabindex="-1" aria-labelledby="offramp-h">
+            <h3 id="offramp-h">Thank you for taking the time to share this</h3>
+            <p>I appreciate you filling this out. Because I take on only a very select few engagements alongside my role as CEO of Outgrow and Outgrow Certified Advisor, my bespoke Grok AI implementation work starts at $20,000+ for organisations generating $10M+ in annual revenue, so we are not the right fit to work together directly right now.</p>
+            <p>That does not mean you should wait to get moving. You can make serious progress yourself without spending a fortune: follow strong Grok builders sharing real workflows on X, work through a good free course or use YouTube to start building and testing your own automations right away. I wish you every success with it, and when your organisation reaches that stage, you are very welcome to come back and apply.</p>
+            <div class="actions">
+              <button class="btn btn-ghost" type="button" id="change-answers">Change my answers</button>
+            </div>
+          </div>
+
+          <div class="qstep" id="q-step-2" data-step="2" hidden>
+            <h3>Step 2: Business and vision</h3>
+            <p class="hint">Help me understand your organisation and what you want to change.</p>
+            <p class="err" id="err-2" role="alert"></p>
+
+            <div class="row2">
+              <div class="field">
+                <label class="lbl" for="q-headcount">Number of people working at the company <span class="req">*</span></label>
+                <input type="text" id="q-headcount" name="headcount" required maxlength="60" inputmode="numeric" autocomplete="off">
+                <p class="help">An approximate headcount across your organisation is fine.</p>
+              </div>
+              <div class="field">
+                <label class="lbl" for="q-industry">What kind of business or industry are you in? <span class="req">*</span></label>
+                <input type="text" id="q-industry" name="industry" required maxlength="200" autocomplete="off">
+                <p class="help">Tell me briefly what you sell and who you serve.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="lbl" for="q-gains">What gains do you expect from AI? <span class="req">*</span></label>
+              <textarea id="q-gains" name="gains" required maxlength="800"></textarea>
+              <p class="help">Share the practical outcomes you are aiming for across operations, revenue or team capacity.</p>
+            </div>
+
+            <div class="field">
+              <label class="lbl" for="q-achieve">What would you like to achieve? <span class="req">*</span></label>
+              <textarea id="q-achieve" name="achieve" required maxlength="800"></textarea>
+              <p class="help">The fundamental question: if this implementation works brilliantly over the next twelve months, what looks different inside your business?</p>
+            </div>
+
+            <div class="reset-challenge">
+              <div class="field">
+                <label class="lbl" for="q-reset">What if you were to hit reset on your business and redesign it from scratch? How would you do it? <span class="req">*</span></label>
+                <textarea id="q-reset" name="reset" required maxlength="1200"></textarea>
+                <p class="help">Set aside legacy habits for a moment and sketch how you would design the operation today with AI built in from day one.</p>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-ghost" type="button" id="back-to-1">Back</button>
+              <button class="btn btn-secondary" type="button" id="to-step-3">Continue</button>
+            </div>
+          </div>
+
+          <div class="qstep" id="q-step-3" data-step="3" hidden>
+            <h3>Step 3: Your details</h3>
+            <p class="hint">Your contact details, so I can reply to you directly.</p>
+            <p class="err" id="err-3" role="alert"></p>
+
+            <div class="row2">
+              <div class="field">
+                <label class="lbl" for="q-name">Name <span class="req">*</span></label>
+                <input type="text" id="q-name" name="name" required maxlength="100" autocomplete="name">
+              </div>
+              <div class="field">
+                <label class="lbl" for="q-email">Work email <span class="req">*</span></label>
+                <input type="email" id="q-email" name="email" required maxlength="254" autocomplete="email" inputmode="email">
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label class="lbl" for="q-company">Company <span class="req">*</span></label>
+                <input type="text" id="q-company" name="company" required maxlength="200" autocomplete="organization">
+              </div>
+              <div class="field">
+                <label class="lbl" for="q-role">Role <span class="req">*</span></label>
+                <input type="text" id="q-role" name="role" required maxlength="120" autocomplete="organization-title">
+              </div>
+            </div>
+
+            <!-- Honeypot: off-screen. People never see it. The server drops the enquiry when it is filled in. -->
+            <div class="hp" aria-hidden="true">
+              <label for="q-fax">Fax</label>
+              <input type="text" id="q-fax" name="fax" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="ts" id="q-ts" value="">
+
+            <div id="turnstile-slot" class="turnstile-slot"></div>
+            <noscript>
+              <p class="js-only">Sending this form needs JavaScript, because a spam check runs first.</p>
+            </noscript>
+
+            <div class="actions">
+              <button class="btn btn-ghost" type="button" id="back-to-2">Back</button>
+              <button class="btn btn-green" type="submit" id="q-submit">Submit qualification form</button>
+            </div>
+            <p class="privacy">Your answers go privately to Sid Jashnani and are used only to review whether we are a fit.</p>
+          </div>
+
+          <div class="outcome ok" id="q-success" hidden tabindex="-1" aria-labelledby="success-h">
+            <h3 id="success-h">Thank you, your submission is with me</h3>
+            <p>I read every qualified submission myself rather than handing it off to a sales team. I will review your answers carefully and reply to you directly by email if I see a strong fit for us to work together.</p>
+            <p class="preview-note" id="preview-note" hidden>Preview only: nothing was sent, because the enquiry form is not connected on this preview site. On sidjashnani.com this submission goes straight to Sid.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-h">Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>How does this fit alongside your role as CEO of Outgrow?</summary>
+          <p>My primary focus is always leading Outgrow as CEO of Outgrow and Outgrow Certified Advisor. That is why I work with only a very select few organisations on bespoke Grok AI implementation at any one time and qualify every enquiry upfront before taking on new work.</p>
+        </details>
+        <details>
+          <summary>Why do you set a $10M revenue and $20,000 budget minimum?</summary>
+          <p>Building real operational workflows and programmed agent systems requires genuine engineering time and leadership commitment. Companies at $10M+ in annual revenue with a $20,000+ implementation budget have the operational complexity where bespoke AI systems pay back meaningfully, whereas smaller teams are usually much better served starting with self-serve resources.</p>
+        </details>
+        <details>
+          <summary>What does an implementation engagement actually build?</summary>
+          <p>We design and implement production Grok workflows and programmed agent systems wired into your existing operations. That includes operational automation, internal research pipelines and sales-support workflows that surface the right context so your team can focus on human relationships and closing business.</p>
+        </details>
+        <details>
+          <summary>Do we already need to be using Grok before we apply?</summary>
+          <p>No. Many leadership teams who apply are currently using ChatGPT, Claude or Gemini, or have not yet settled on a structured setup. We look at what you already run and map out where Grok and programmed agents will make the biggest practical difference.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-h">
+    <div class="wrap">
+      <h2 id="final-h">Ready to build real Grok AI systems inside your organisation?</h2>
+      <p>If your business generates $10M+ in annual revenue and you have a $20,000+ budget for serious implementation, take three minutes to complete the qualification form above. I read every qualified submission personally.</p>
+      <a class="btn btn-green" href="#qualify">Complete the qualification form</a>
+      <p class="secondary-note">Looking for Outgrow Advisory, an Outgrow Workshop or another enquiry unrelated to Grok AI implementation? Please use the enquiry form on the homepage at <a href="/#contact">sidjashnani.com/#contact</a> and I will reply personally.</p>
+    </div>
+  </section>
+
 </main>
 <footer>
   <div class="wrap">
@@ -355,5 +728,253 @@
     <p class="ip">Outgrow and the Outgrow methodology are the intellectual property of Outgrow LLC.</p>
   </div>
 </footer>
+
+<script data-cfasync="false">
+  // Three-step pre-qualification funnel. Qualified answers are posted to /api/enquiry in the site's enquiry format.
+  (function () {
+    var form = document.getElementById('qualify-form');
+    if (!form) return;
+    var steps = { 1: document.getElementById('q-step-1'), 2: document.getElementById('q-step-2'), 3: document.getElementById('q-step-3') };
+    var indicator = document.querySelectorAll('#q-steps li');
+    var offramp = document.getElementById('q-offramp');
+    var success = document.getElementById('q-success');
+    var previewNote = document.getElementById('preview-note');
+    var submitBtn = document.getElementById('q-submit');
+    var ts = document.getElementById('q-ts');
+    var slot = document.getElementById('turnstile-slot');
+    var siteKey = (window.SID_TURNSTILE_SITE_KEY || '').trim();
+    var widgetId = null;
+    var turnstileRequested = false;
+    var host = location.hostname;
+    var isPreview = host !== 'sidjashnani.com' && host !== 'www.sidjashnani.com';
+
+    if (ts) ts.value = String(window.SID_FORM_LOADED_AT || Date.now());
+
+    function val(name) {
+      var el = form.querySelector('[name="' + name + '"]:checked') || (form.elements[name] && form.elements[name].type !== 'radio' ? form.elements[name] : null);
+      return el ? String(el.value || '').trim() : '';
+    }
+
+    function showError(step, text) {
+      var e = document.getElementById('err-' + step);
+      e.textContent = text || '';
+      e.className = text ? 'err is-on' : 'err';
+    }
+
+    function setIndicator(n) {
+      for (var i = 0; i < indicator.length; i++) {
+        var s = Number(indicator[i].getAttribute('data-step'));
+        indicator[i].className = s < n ? 'is-done' : (s === n ? 'is-active' : '');
+        if (s === n) indicator[i].setAttribute('aria-current', 'step'); else indicator[i].removeAttribute('aria-current');
+      }
+    }
+
+    function scrollToCard() {
+      var card = document.querySelector('.qcard');
+      if (card && card.scrollIntoView) {
+        var top = card.getBoundingClientRect().top;
+        if (top < 64 || top > window.innerHeight * 0.6) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function showStep(n) {
+      offramp.hidden = true;
+      success.hidden = true;
+      for (var k in steps) steps[k].hidden = Number(k) !== n;
+      setIndicator(n);
+      if (n === 3) loadTurnstile();
+      scrollToCard();
+      var first = steps[n].querySelector('input:not([type="hidden"]), textarea');
+      if (first && n > 1) setTimeout(function () { first.focus({ preventScroll: true }); }, 350);
+    }
+
+    function showPanel(panel) {
+      for (var k in steps) steps[k].hidden = true;
+      offramp.hidden = panel !== offramp;
+      success.hidden = panel !== success;
+      scrollToCard();
+      setTimeout(function () { panel.focus({ preventScroll: true }); }, 50);
+    }
+
+    function missing(ids) {
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (!el.value.trim()) return el;
+        if (el.type === 'email' && !el.checkValidity()) return el;
+      }
+      return null;
+    }
+
+    document.getElementById('to-step-2').addEventListener('click', function () {
+      var revenue = val('revenue');
+      var budget = val('budget');
+      if (!revenue || !budget) {
+        showError(1, 'Please choose your annual company revenue and your budget for an AI engagement.');
+        return;
+      }
+      showError(1, '');
+      if (revenue === 'Under $10M' || budget === 'Under $20,000') {
+        showPanel(offramp);
+        return;
+      }
+      showStep(2);
+    });
+
+    document.getElementById('change-answers').addEventListener('click', function () { showStep(1); });
+    document.getElementById('back-to-1').addEventListener('click', function () { showStep(1); });
+    document.getElementById('back-to-2').addEventListener('click', function () { showStep(2); });
+
+    document.getElementById('to-step-3').addEventListener('click', function () {
+      var bad = missing(['q-headcount', 'q-industry', 'q-gains', 'q-achieve', 'q-reset']);
+      if (bad) {
+        showError(2, 'Please answer every question on this step before continuing.');
+        bad.focus();
+        return;
+      }
+      showError(2, '');
+      showStep(3);
+    });
+
+    function keyConfigured() {
+      return !!siteKey && siteKey.indexOf('YOUR_') !== 0;
+    }
+
+    function currentToken() {
+      var input = slot.querySelector('[name="cf-turnstile-response"]');
+      return (input && input.value) || '';
+    }
+
+    function resetTurnstile() {
+      if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+    }
+
+    function loadTurnstile() {
+      // On preview hosts the enquiry endpoint is not hosted and the widget is not registered for the domain, so skip it there.
+      if (turnstileRequested || !keyConfigured() || isPreview) return;
+      turnstileRequested = true;
+      var api = document.createElement('script');
+      api.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      api.async = true;
+      api.defer = true;
+      api.setAttribute('data-cfasync', 'false');
+      api.onload = function () {
+        if (!window.turnstile) return;
+        try {
+          widgetId = window.turnstile.render(slot, { sitekey: siteKey, theme: 'light' });
+        } catch (e) { widgetId = null; }
+      };
+      document.head.appendChild(api);
+    }
+
+    function buildMessage() {
+      var lines = [
+        'Grok AI implementation: qualification form',
+        '',
+        'Annual company revenue: ' + val('revenue'),
+        'Budget for an AI engagement: ' + val('budget'),
+        'Number of people working at the company: ' + val('headcount'),
+        'Business or industry: ' + val('industry'),
+        'Role: ' + val('role'),
+        '',
+        'What gains do you expect from AI?',
+        val('gains'),
+        '',
+        'What would you like to achieve?',
+        val('achieve'),
+        '',
+        'What if you were to hit reset on your business and redesign it from scratch? How would you do it?',
+        val('reset')
+      ];
+      return lines.join('\n').slice(0, 4000);
+    }
+
+    function showPreviewSuccess() {
+      previewNote.hidden = false;
+      setIndicator(4);
+      showPanel(success);
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var bad = missing(['q-name', 'q-email', 'q-company', 'q-role']);
+      if (bad) {
+        showError(3, bad.type === 'email' && bad.value.trim() ? 'Please enter a valid work email address.' : 'Please complete your name, work email, company and role.');
+        bad.focus();
+        return;
+      }
+      // Guard: only qualified leads reach this point, but re-check in case answers changed.
+      if (val('revenue') === 'Under $10M' || val('budget') === 'Under $20,000' || !val('revenue') || !val('budget')) {
+        showPanel(offramp);
+        return;
+      }
+      showError(3, '');
+
+      if (isPreview) {
+        showPreviewSuccess();
+        return;
+      }
+
+      if (!keyConfigured()) {
+        showError(3, 'This form is not accepting submissions yet. Nothing was sent.');
+        return;
+      }
+      var token = currentToken();
+      if (!token) {
+        showError(3, 'Please complete the spam check, then submit again.');
+        return;
+      }
+
+      var data = {
+        type: 'other',
+        name: val('name'),
+        email: val('email'),
+        company: val('company'),
+        role: val('role'),
+        message: buildMessage(),
+        budget: val('budget'),
+        fax: val('fax'),
+        ts: ts.value || String(window.SID_FORM_LOADED_AT || Date.now()),
+        turnstileToken: token
+      };
+
+      submitBtn.disabled = true;
+      fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (response) {
+        return response.text().then(function (raw) {
+          var body = null;
+          try { body = raw ? JSON.parse(raw) : null; } catch (e) { body = null; }
+          return { ok: response.ok, status: response.status, body: body };
+        });
+      }).then(function (result) {
+        submitBtn.disabled = false;
+        if (result.status === 404 || result.status === 405) {
+          if (isPreview) { showPreviewSuccess(); return; }
+        }
+        if (result.ok && result.body && result.body.ok) {
+          previewNote.hidden = true;
+          setIndicator(4);
+          showPanel(success);
+          return;
+        }
+        var code = result.body && result.body.error;
+        var copy = {
+          too_fast: 'Please wait a few seconds and try again. Nothing was sent.',
+          expired: 'This page has been open for a while. Please refresh it and submit again. Nothing was sent.',
+          validation: 'Please check your details and try again. Nothing was sent.',
+          turnstile: 'The spam check failed. Please try again. Nothing was sent.',
+          unavailable: 'We could not send your submission. Nothing was delivered. Please try again later.'
+        };
+        showError(3, copy[code] || 'We could not send your submission. Nothing was delivered. Please try again later.');
+        if (code === 'turnstile' || code === 'expired' || !result.body) resetTurnstile();
+      }).catch(function () {
+        submitBtn.disabled = false;
+        showError(3, 'We could not send your submission. Nothing was delivered. Please check your connection and try again.');
+      });
+    });
+  })();
+</script>
 </body>
 </html>
