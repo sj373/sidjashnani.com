@@ -1159,7 +1159,7 @@ def render_index(posts: list[dict]) -> str:
         + "  <header class=\"essay index-head\">\n"
         + "    <p class=\"eyebrow\">PREDICTABLE</p>\n"
         + "    <h1>PREDICTABLE: essays on proactive selling by Sid Jashnani</h1>\n"
-        + "    <p class=\"lead\">PREDICTABLE is the weekly letter from Sid Jashnani, CEO of Outgrow and Outgrow Certified Advisor, about proactive selling and the small daily habits that lead to organic sales growth from the customers you already have. Every essay first appeared on Substack, and you'll find a link to the original under each one.</p>\n"
+        + "    <p class=\"lead\">PREDICTABLE is my weekly letter on proactive selling and the small daily habits that build organic sales growth from the customers you already have. Every essay first appeared on Substack, and you'll find a link to the original underneath each one.</p>\n"
         + f"    <p class=\"origin\"><a href=\"{SUBSCRIBE}\" target=\"_blank\" rel=\"noopener noreferrer\">Subscribe on Substack<span class=\"sr-only\"> (opens in a new tab)</span></a></p>\n"
         + "  </header>\n"
         + "  <div class=\"wrap index-wrap\">\n    <ol class=\"index\">\n"
